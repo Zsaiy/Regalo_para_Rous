@@ -11,6 +11,8 @@
   --oro: #c9973f;
   --linea: #e8e0d6;
   --ancho-max: 620px;      /* ancho máximo de la columna, como un blog */
+  --eje: 1.1rem;           /* dónde va la línea del tiempo (desde la izquierda) */
+  --sangria: 2.4rem;       /* cuánto se apartan las tarjetas de la izquierda */
 }
 
 /* Reseteo básico: quita márgenes raros que ponen los navegadores */
@@ -29,6 +31,78 @@ body {
 
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
+}
+
+/* Al pulsar un enlace como href="#diario", baja deslizando */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================================
+   PORTADA DE FESTIVIDADES (ocupa toda la pantalla)
+   El fondo lo pone JavaScript según la fecha.
+   ========================================================= */
+.portada {
+  position: relative;
+  min-height: 100vh;        /* 100% del alto de la pantalla... */
+  min-height: 100svh;       /* ...y en móviles, sin contar la barra del navegador */
+  display: flex;            /* flex + center = contenido centrado */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: #fff;
+  background: #1f2a36;      /* color de reserva mientras carga */
+  overflow: hidden;         /* que las partículas no se salgan */
+}
+
+/* El lienzo de partículas cubre toda la portada, por detrás del texto */
+#particulas {
+  position: absolute;
+  inset: 0;                 /* = top, right, bottom y left a 0 */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;     /* los clics lo "atraviesan" */
+}
+
+.portada-contenido {
+  position: relative;       /* así queda por encima del canvas */
+  max-width: 34rem;
+}
+
+.portada-icono {
+  font-size: 4.5rem;
+  animation: flotar 3s ease-in-out infinite;
+}
+@keyframes flotar {
+  50% { transform: translateY(-12px); }
+}
+
+.portada h1 {
+  font-size: clamp(2.3rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  margin: 0.8rem 0 1rem;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.portada p {
+  font-size: 1.1rem;
+  opacity: 0.92;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.9rem 2rem;
+  background: var(--oro);
+  color: #2e1d00;
+  font-weight: 600;
+  text-decoration: none;    /* quita el subrayado de los enlaces */
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+.boton:hover {
+  transform: scale(1.06);
 }
 
 /* =========================================================
@@ -58,13 +132,40 @@ h1, h2, h3 {
   font-style: italic;
 }
 
+/* Contador: una "pastilla" con borde dorado */
+.contador {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--oro);
+  border-radius: 999px;     /* un número enorme = bordes totalmente redondos */
+  font-size: 0.95rem;
+}
+.contador strong {
+  color: var(--acento);
+  font-size: 1.15rem;
+}
+
 /* =========================================================
    DIARIO: la columna central con las publicaciones
    ========================================================= */
 .diario {
+  position: relative;       /* para colocar la línea del tiempo dentro */
   max-width: var(--ancho-max);
   margin: 0 auto;           /* "auto" a los lados = centrado */
-  padding: 2rem 1rem 4rem;
+  padding: 2rem 1rem 4rem var(--sangria);
+}
+
+/* LÍNEA DEL TIEMPO: una raya vertical fina de arriba a abajo.
+   "::before" crea un elemento "falso" que no existe en el HTML. */
+.diario::before {
+  content: "";
+  position: absolute;
+  left: var(--eje);
+  top: 2rem;
+  bottom: 4rem;
+  width: 2px;
+  background: linear-gradient(var(--oro), var(--linea));
 }
 
 /* Separador de mes: "Diciembre 2026" con una línea a cada lado */
@@ -95,6 +196,33 @@ h1, h2, h3 {
   padding: 1.5rem;
   margin-bottom: 1.8rem;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  position: relative;       /* para colocar el puntito */
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* PUNTITO de la línea del tiempo, a la altura de la fecha.
+   La cuenta lo centra justo encima de la línea. */
+.publicacion::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  left: calc(var(--eje) - var(--sangria) - 6px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;       /* 50% = círculo */
+  background: var(--acento);
+  border: 3px solid var(--fondo); /* el borde color fondo "corta" la línea */
+}
+
+/* ANIMACIÓN: estado inicial (JavaScript pone esta clase y luego la quita) */
+.publicacion.por-aparecer {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Si la persona tiene activado "reducir movimiento" en su móvil, sin animación */
+@media (prefers-reduced-motion: reduce) {
+  .publicacion { transition: none; }
 }
 
 .fecha {
@@ -114,6 +242,9 @@ h1, h2, h3 {
 .foto {
   display: block;
   width: 100%;              /* la foto se adapta al ancho de la tarjeta */
+  aspect-ratio: 4 / 5;      /* todas con la misma forma, como en Instagram */
+  object-fit: cover;        /* recorta lo que sobra en vez de deformar la foto */
+  background: var(--linea); /* color mientras carga */
   border-radius: 10px;
   margin-bottom: 1rem;
 }

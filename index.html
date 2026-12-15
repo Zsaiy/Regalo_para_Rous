@@ -17,11 +17,25 @@
 </head>
 <body>
 
+  <!-- ========== PORTADA (cambia según la fecha, ver js/festividades.js) ========== -->
+  <!-- Los textos los rellena js/portada.js; estos son solo de reserva -->
+  <section class="portada" id="portada">
+    <canvas id="particulas"></canvas>
+    <div class="portada-contenido">
+      <div class="portada-icono" id="portada-icono">📖</div>
+      <h1 id="portada-titulo">Nuestro diario</h1>
+      <p id="portada-subtitulo">Un rincón para guardar todo lo que vamos viviendo.</p>
+      <a class="boton" href="#diario">Entrar a nuestro diario ↓</a>
+    </div>
+  </section>
+
   <!-- ========== CABECERA ========== -->
-  <header class="cabecera">
+  <header class="cabecera" id="diario">
     <p class="antetitulo">La historia de</p>
     <h1>Alejo &amp; Rous</h1>
     <p class="lema">La vida contigo es muy bonita, por eso tenemos que recordarla.</p>
+    <!-- El número lo rellena JavaScript (js/app.js) buscando id="dias" -->
+    <p class="contador">Juntos desde hace <strong id="dias">…</strong> días ❤️</p>
   </header>
 
   <!-- ========== DIARIO (la lista de publicaciones) ========== -->
@@ -66,7 +80,7 @@
       <time class="fecha" datetime="2026-11-20">20 de noviembre de 2026</time>
       <h3 class="titulo">Un día cualquiera</h3>
       <p class="texto">
-        No todo tiene que tener foto. A veces basta con escribir algo bonito.
+        No todo tiene que tener foto.eb248e9  A veces basta con escribir algo bonito.
       </p>
     </article>
 
@@ -75,6 +89,12 @@
   <footer class="pie">
     Hecho con ❤️ para ti
   </footer>
+
+  <!-- El JavaScript va al final: así, cuando se ejecuta, el HTML ya existe -->
+  <!-- El orden importa: primero los datos, luego el código que los usa -->
+  <script src="js/festividades.js"></script>
+  <script src="js/portada.js"></script>
+  <script src="js/app.js"></script>
 
 </body>
 </html>
