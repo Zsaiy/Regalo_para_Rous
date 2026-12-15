@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Le dice al navegador que use acentos y ñ sin problemas -->
+  <meta charset="UTF-8">
+  <!-- Sin esta línea, en el móvil la web se vería diminuta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestra historia</title>
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Nuestro archivo de estilos (CSS) -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ========== CABECERA ========== -->
+  <header class="cabecera">
+    <p class="antetitulo">La historia de</p>
+    <h1>Alejo &amp; Rous</h1>
+    <p class="lema">La vida contigo es muy bonita, por eso tenemos que recordarla.</p>
+  </header>
+
+  <!-- ========== DIARIO (la lista de publicaciones) ========== -->
+  <main class="diario">
+
+    <h2 class="mes">Diciembre 2026</h2>
+
+    <!-- Cada <article> es UNA publicación -->
+    <article class="publicacion">
+      <time class="fecha" datetime="2026-12-24">24 de diciembre de 2026</time>
+      <h3 class="titulo">Nuestra primera Navidad con diario</h3>
+      <img class="foto" src="fotos/ejemplo-1.svg" alt="Foto de ejemplo">
+      <p class="texto">
+        Este es un texto de ejemplo. Aquí contarás qué pasó ese día,
+        qué sentiste o cualquier detalle que no quieras olvidar.
+      </p>
+    </article>
+
+    <article class="publicacion">
+      <time class="fecha" datetime="2026-12-08">8 de diciembre de 2026</time>
+      <h3 class="titulo">Montando el árbol</h3>
+      <img class="foto" src="fotos/ejemplo-2.svg" alt="Foto de ejemplo">
+      <p class="texto">
+        Otra publicación de ejemplo. Fíjate en que la más reciente va arriba,
+        como en Instagram.
+      </p>
+    </article>
+
+    <article class="publicacion">
+      <time class="fecha" datetime="2026-12-24">24 de diciembre de 2026</time>
+      <h3 class="titulo">Publicacion de prueba</h3>
+      <img class="foto" src="fotos/ejemplo-2.svg" alt="Foto de ejemplo">
+      <p class="texto">
+        Texto de foto.
+      </p>
+    </article>
+
+    <h2 class="mes">Noviembre 2026</h2>
+
+    <!-- Una publicación también puede ser solo texto, sin foto -->
+    <article class="publicacion">
+      <time class="fecha" datetime="2026-11-20">20 de noviembre de 2026</time>
+      <h3 class="titulo">Un día cualquiera</h3>
+      <p class="texto">
+        No todo tiene que tener foto. A veces basta con escribir algo bonito.
+      </p>
+    </article>
+
+  </main>
+
+  <footer class="pie">
+    Hecho con ❤️ para ti
+  </footer>
+
+</body>
+</html>

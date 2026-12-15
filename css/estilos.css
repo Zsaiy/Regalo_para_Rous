@@ -1,0 +1,133 @@
+/* =========================================================
+   VARIABLES: los colores y medidas que usamos en toda la web.
+   Si cambias un color aquí, cambia en todas partes.
+   ========================================================= */
+:root {
+  --fondo: #faf6f0;        /* crema suave, como papel */
+  --tarjeta: #ffffff;
+  --texto: #2e2a27;
+  --texto-suave: #8a817a;
+  --acento: #b3202a;       /* rojo navideño */
+  --oro: #c9973f;
+  --linea: #e8e0d6;
+  --ancho-max: 620px;      /* ancho máximo de la columna, como un blog */
+}
+
+/* Reseteo básico: quita márgenes raros que ponen los navegadores */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* =========================================================
+   CABECERA
+   ========================================================= */
+.cabecera {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.antetitulo {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  color: var(--oro);
+}
+
+.cabecera h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem); /* crece con la pantalla, pero con límites */
+  line-height: 1.2;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.lema {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* =========================================================
+   DIARIO: la columna central con las publicaciones
+   ========================================================= */
+.diario {
+  max-width: var(--ancho-max);
+  margin: 0 auto;           /* "auto" a los lados = centrado */
+  padding: 2rem 1rem 4rem;
+}
+
+/* Separador de mes: "Diciembre 2026" con una línea a cada lado */
+.mes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--acento);
+  margin: 2.5rem 0 1.5rem;
+}
+.mes::before,
+.mes::after {
+  content: "";
+  flex: 1;                  /* cada línea ocupa el espacio que sobra */
+  height: 1px;
+  background: var(--linea);
+}
+
+/* =========================================================
+   PUBLICACIÓN (cada tarjeta)
+   ========================================================= */
+.publicacion {
+  background: var(--tarjeta);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.fecha {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-suave);
+}
+
+.titulo {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin: 0.3rem 0 1rem;
+}
+
+.foto {
+  display: block;
+  width: 100%;              /* la foto se adapta al ancho de la tarjeta */
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.texto {
+  font-size: 1.02rem;
+}
+
+/* =========================================================
+   PIE DE PÁGINA
+   ========================================================= */
+.pie {
+  text-align: center;
+  padding: 2rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
