@@ -39,6 +39,90 @@ html {
 }
 
 /* =========================================================
+   CANDADO: pantalla de la pregunta secreta, por encima de todo
+   ========================================================= */
+.candado {
+  position: fixed;          /* pegado a la pantalla, aunque se haga scroll */
+  inset: 0;
+  z-index: 100;             /* número alto = por encima de todo lo demás */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #2a1215, #6e1a22);
+  color: #fff;
+  text-align: center;
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+/* Mientras está el candado, la página de debajo no se mueve */
+html.bloqueado,
+html.bloqueado body {
+  overflow: hidden;
+}
+
+/* Al acertar: se desvanece y se agranda un poco */
+.candado.abriendo {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.candado-caja {
+  max-width: 24rem;
+  width: 100%;
+}
+
+.candado-icono {
+  font-size: 3rem;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.candado-intro {
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.candado h2 {
+  font-size: 1.6rem;
+  line-height: 1.3;
+  margin: 0.6rem 0 1.4rem;
+}
+
+.candado input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;            /* usa la misma letra que el resto de la web */
+  font-size: 1rem;          /* 16px o más: así el iPhone no hace zoom al escribir */
+  text-align: center;
+}
+
+.candado .boton {
+  margin-top: 1rem;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.candado-mensaje {
+  min-height: 1.7em;        /* reserva su hueco para que nada "salte" al aparecer */
+  margin-top: 1rem;
+  color: #ffd9a0;
+}
+
+/* Temblor cuando la respuesta es incorrecta */
+.temblor {
+  animation: temblar 0.4s;
+}
+@keyframes temblar {
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+/* =========================================================
    PORTADA DE FESTIVIDADES (ocupa toda la pantalla)
    El fondo lo pone JavaScript según la fecha.
    ========================================================= */
@@ -251,6 +335,107 @@ html {
 
 .texto {
   font-size: 1.02rem;
+}
+.texto + .texto {
+  margin-top: 0.8rem;       /* espacio entre párrafos seguidos */
+}
+
+/* =========================================================
+   CARRUSEL (cuando una publicación tiene varias fotos)
+   ========================================================= */
+.carrusel {
+  margin-bottom: 1rem;
+}
+
+/* La "pista" es una fila de fotos más ancha que la tarjeta.
+   overflow-x: auto deja deslizarla de lado con el dedo. */
+.carrusel-pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; /* al soltar, encaja en la foto más cercana */
+  border-radius: 10px;
+  scrollbar-width: none;         /* oculta la barra de scroll (Firefox) */
+}
+.carrusel-pista::-webkit-scrollbar {
+  display: none;                 /* oculta la barra de scroll (Chrome, Safari) */
+}
+.carrusel-pista .foto {
+  flex: 0 0 100%;                /* cada foto ocupa exactamente el ancho entero */
+  scroll-snap-align: start;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+/* Los puntitos de debajo: el activo, en rojo y más ancho */
+.carrusel-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 0.6rem;
+}
+.carrusel-puntos button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;                /* los botones traen borde y fondo de serie: los quitamos */
+  border-radius: 999px;
+  background: var(--linea);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+.carrusel-puntos button.activo {
+  width: 18px;
+  background: var(--acento);
+}
+
+/* "position: relative" para que las flechas se coloquen respecto a la foto */
+.carrusel-ventana {
+  position: relative;
+}
+
+/* FLECHAS: círculos blancos semitransparentes a los lados, centrados en vertical */
+.carrusel-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--texto);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  opacity: 0;               /* escondidas hasta pasar el ratón por encima */
+  transition: opacity 0.2s;
+}
+.carrusel-flecha.izquierda { left: 0.6rem; }
+.carrusel-flecha.derecha   { right: 0.6rem; }
+.carrusel-flecha[hidden]   { display: none; }
+
+/* Al pasar el ratón por la foto aparecen las flechas */
+.carrusel-ventana:hover .carrusel-flecha {
+  opacity: 1;
+}
+
+/* En el móvil (pantallas sin ratón) no hacen falta: se desliza con el dedo */
+@media (hover: none) {
+  .carrusel-flecha { display: none; }
+}
+
+/* =========================================================
+   VÍDEO
+   ========================================================= */
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  margin-bottom: 1rem;
 }
 
 /* =========================================================

@@ -17,6 +17,22 @@
 </head>
 <body>
 
+  <!-- ========== CANDADO (pregunta secreta, ver js/candado.js) ========== -->
+  <div class="candado" id="candado">
+    <form class="candado-caja" id="candado-formulario">
+      <div class="candado-icono">🔒</div>
+      <p class="candado-intro">Este diario es solo para ti. Pero antes…</p>
+      <h2 id="candado-pregunta">Pregunta secreta</h2>
+      <input id="candado-respuesta" type="text" autocomplete="off" placeholder="Tu respuesta" required>
+      <button class="boton" type="submit">Entrar ❤️</button>
+      <!-- aria-live: los lectores de pantalla leen el mensaje cuando cambia -->
+      <p class="candado-mensaje" id="candado-mensaje" aria-live="polite"></p>
+    </form>
+  </div>
+  <!-- Este script va justo aquí (y no al final) para que, si ella ya acertó
+       antes, el candado desaparezca al instante sin que se llegue a ver -->
+  <script src="js/candado.js"></script>
+
   <!-- ========== PORTADA (cambia según la fecha, ver js/festividades.js) ========== -->
   <!-- Los textos los rellena js/portada.js; estos son solo de reserva -->
   <section class="portada" id="portada">
@@ -39,52 +55,8 @@
   </header>
 
   <!-- ========== DIARIO (la lista de publicaciones) ========== -->
-  <main class="diario">
-
-    <h2 class="mes">Diciembre 2026</h2>
-
-    <!-- Cada <article> es UNA publicación -->
-    <article class="publicacion">
-      <time class="fecha" datetime="2026-12-24">24 de diciembre de 2026</time>
-      <h3 class="titulo">Nuestra primera Navidad con diario</h3>
-      <img class="foto" src="fotos/ejemplo-1.svg" alt="Foto de ejemplo">
-      <p class="texto">
-        Este es un texto de ejemplo. Aquí contarás qué pasó ese día,
-        qué sentiste o cualquier detalle que no quieras olvidar.
-      </p>
-    </article>
-
-    <article class="publicacion">
-      <time class="fecha" datetime="2026-12-08">8 de diciembre de 2026</time>
-      <h3 class="titulo">Montando el árbol</h3>
-      <img class="foto" src="fotos/ejemplo-2.svg" alt="Foto de ejemplo">
-      <p class="texto">
-        Otra publicación de ejemplo. Fíjate en que la más reciente va arriba,
-        como en Instagram.
-      </p>
-    </article>
-
-    <article class="publicacion">
-      <time class="fecha" datetime="2026-12-24">24 de diciembre de 2026</time>
-      <h3 class="titulo">Publicacion de prueba</h3>
-      <img class="foto" src="fotos/ejemplo-2.svg" alt="Foto de ejemplo">
-      <p class="texto">
-        Texto de foto.
-      </p>
-    </article>
-
-    <h2 class="mes">Noviembre 2026</h2>
-
-    <!-- Una publicación también puede ser solo texto, sin foto -->
-    <article class="publicacion">
-      <time class="fecha" datetime="2026-11-20">20 de noviembre de 2026</time>
-      <h3 class="titulo">Un día cualquiera</h3>
-      <p class="texto">
-        No todo tiene que tener foto.eb248e9  A veces basta con escribir algo bonito.
-      </p>
-    </article>
-
-  </main>
+  <!-- Vacío a propósito: js/app.js lo rellena con los datos de js/publicaciones.js -->
+  <main class="diario" id="lista-diario"></main>
 
   <footer class="pie">
     Hecho con ❤️ para ti
@@ -93,6 +65,7 @@
   <!-- El JavaScript va al final: así, cuando se ejecuta, el HTML ya existe -->
   <!-- El orden importa: primero los datos, luego el código que los usa -->
   <script src="js/festividades.js"></script>
+  <script src="js/publicaciones.js"></script>
   <script src="js/portada.js"></script>
   <script src="js/app.js"></script>
 
