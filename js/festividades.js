@@ -41,7 +41,7 @@ const FESTIVIDADES = [
   },
   {
     nombre: "Nuestro aniversario",
-    desde: "01-03", hasta: "01-03",        // ✏️ pon aquí vuestro aniversario
+    desde: "06-04", hasta: "06-04",
     icono: "💍",
     titulo: "Feliz aniversario, mi amor",
     subtitulo: "Otro año eligiéndonos. Mira todo lo que hemos vivido.",

@@ -262,6 +262,7 @@ html.bloqueado body {
   font-weight: 500;
   color: var(--acento);
   margin: 2.5rem 0 1.5rem;
+  scroll-margin-top: 1.5rem; /* deja aire arriba al saltar desde el índice de meses */
 }
 .mes::before,
 .mes::after {
@@ -331,6 +332,7 @@ html.bloqueado body {
   background: var(--linea); /* color mientras carga */
   border-radius: 10px;
   margin-bottom: 1rem;
+  cursor: zoom-in;          /* indica que al pulsarla se abre en grande */
 }
 
 .texto {
@@ -369,6 +371,7 @@ html.bloqueado body {
 /* Los puntitos de debajo: el activo, en rojo y más ancho */
 .carrusel-puntos {
   display: flex;
+  flex-wrap: wrap;          /* si hay muchas fotos, los puntitos bajan de línea en móvil */
   justify-content: center;
   gap: 6px;
   margin-top: 0.6rem;
@@ -425,6 +428,21 @@ html.bloqueado body {
   .carrusel-flecha { display: none; }
 }
 
+/* Contador discreto sobre la esquina del carrusel ("3 / 14") */
+.carrusel-contador {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(20, 16, 16, 0.65);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  pointer-events: none;     /* no estorba al pulsar la foto para ampliarla */
+}
+
 /* =========================================================
    VÍDEO
    ========================================================= */
@@ -438,6 +456,34 @@ html.bloqueado body {
   margin-bottom: 1rem;
 }
 
+/* Los YouTube Shorts son verticales (9:16): evitamos barras negras a los lados */
+.video-vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.video-bloque {
+  margin-bottom: 1rem;
+}
+.video-bloque .video {
+  margin-bottom: 0.35rem;
+}
+.video-enlace {
+  display: block;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+.video-enlace:hover {
+  color: var(--acento);
+}
+.video-vertical + .video-enlace {
+  text-align: center;
+}
+
 /* =========================================================
    PIE DE PÁGINA
    ========================================================= */
@@ -447,3 +493,204 @@ html.bloqueado body {
   color: var(--texto-suave);
   font-size: 0.9rem;
 }
+
+/* =========================================================
+   CARTA ESPECIAL (desplegable nativo <details>)
+   ========================================================= */
+.carta-seccion {
+  max-width: var(--ancho-max);
+  margin: 1.8rem auto 0;
+  padding: 0 1rem;
+}
+
+.carta {
+  background: var(--tarjeta);
+  border-radius: 14px;
+  border-top: 4px solid var(--acento);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.carta summary {
+  list-style: none;         /* oculta el triangulito por defecto (Firefox/estándar) */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.4rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--acento);
+  cursor: pointer;
+  user-select: none;
+}
+.carta summary::-webkit-details-marker {
+  display: none;            /* oculta el triangulito por defecto en Safari/Chrome */
+}
+.carta summary::after {
+  content: "▾";
+  font-size: 1rem;
+  color: var(--oro);
+  transition: transform 0.25s;
+}
+.carta[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.carta-cuerpo {
+  padding: 0 1.4rem 1.4rem;
+  border-top: 1px solid var(--linea);
+}
+.carta-cuerpo p {
+  margin-top: 1rem;
+}
+.carta-firma {
+  text-align: right;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--acento);
+}
+
+/* =========================================================
+   ÍNDICE RÁPIDO POR MESES
+   ========================================================= */
+.indice-meses {
+  max-width: var(--ancho-max);
+  margin: 1.4rem auto 0;
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.indice-meses:empty {
+  display: none;
+}
+
+.mes-chip {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--tarjeta);
+  color: var(--texto-suave);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.mes-chip:hover,
+.mes-chip:focus-visible {
+  border-color: var(--acento);
+  color: var(--acento);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   BOTÓN VOLVER ARRIBA
+   ========================================================= */
+.volver-arriba {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 40;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.volver-arriba:hover {
+  transform: translateY(-2px);
+}
+.volver-arriba[hidden] {
+  display: none;
+}
+
+/* =========================================================
+   VISOR DE FOTOS EN GRANDE (Lightbox)
+   ========================================================= */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 90;              /* por encima del contenido, debajo del candado (100) */
+  background: rgba(18, 14, 14, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.visor[hidden] {
+  display: none;
+}
+
+.visor-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 92vw;
+  max-height: 90vh;
+}
+.visor-contenido img {
+  max-width: 92vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;      /* muestra la foto entera, sin recortar bordes */
+  border-radius: 8px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+.visor-contenido figcaption {
+  margin-top: 0.75rem;
+  color: #f3ece4;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.visor-cerrar,
+.visor-flecha {
+  position: absolute;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.visor-cerrar:hover,
+.visor-flecha:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.visor-cerrar {
+  top: 1rem;
+  right: 1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.visor-flecha {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.visor-flecha.izquierda { left: 0.8rem; }
+.visor-flecha.derecha   { right: 0.8rem; }
+.visor-flecha[hidden]   { display: none; }

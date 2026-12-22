@@ -93,8 +93,12 @@ for (let i = 0; i < cantidad; i++) {
   });
 }
 
+let idAnimacion = null;
+let portadaVisible = true;
+
 // Esta función se repite unas 60 veces por segundo: borra y vuelve a dibujar
 function animar() {
+  idAnimacion = null;
   pincel.clearRect(0, 0, ancho, alto);
 
   particulas.forEach((p) => {
@@ -121,6 +125,37 @@ function animar() {
     }
   });
 
-  requestAnimationFrame(animar); // "vuelve a llamarme en el siguiente fotograma"
+  if (portadaVisible && !document.hidden) {
+    idAnimacion = requestAnimationFrame(animar); // siguiente fotograma solo si sigue visible
+  }
 }
-if (cantidad > 0) animar();
+
+function iniciarAnimacion() {
+  if (cantidad > 0 && portadaVisible && !document.hidden && idAnimacion === null) {
+    idAnimacion = requestAnimationFrame(animar);
+  }
+}
+
+function pausarAnimacion() {
+  if (idAnimacion !== null) {
+    cancelAnimationFrame(idAnimacion);
+    idAnimacion = null;
+  }
+}
+
+if (cantidad > 0) {
+  // Pausa las partículas al bajar al diario o al cambiar de pestaña (ahorra batería)
+  const observadorPortada = new IntersectionObserver((entradas) => {
+    portadaVisible = entradas[0].isIntersecting;
+    if (portadaVisible) iniciarAnimacion();
+    else pausarAnimacion();
+  }, { threshold: 0 });
+  observadorPortada.observe(portada);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pausarAnimacion();
+    else iniciarAnimacion();
+  });
+
+  iniciarAnimacion();
+}

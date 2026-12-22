@@ -1,0 +1,4 @@
+# Archivos pesados que no deben subirse a GitHub (límite 100 MB)
+*.zip
+videos/*.mp4
+videos/*.mov
