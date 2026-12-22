@@ -27,7 +27,7 @@ El proyecto está concebido en dos etapas:
   - Ordenación cronológica descendente automática, agrupación por mes/año, índice rápido de navegación por meses y botón flotante para volver arriba.
   - Soporte para entradas de solo texto, foto única o **carrusel interactivo** con `scroll-snap` táctil en móvil, contador de posición (`3 / 14`), botones indicadores y flechas de navegación en escritorio.
   - **Visor a pantalla completa (Lightbox):** al pulsar cualquier foto se abre sin recortes (`object-fit: contain`) con navegación por botones, teclado (`Esc`, `←`, `→`) y gestos táctiles.
-  - Soporte para vídeos locales (`.mp4`) o enlaces de YouTube (`embed` estándar con `referrerPolicy` y enlace directo de respaldo).
+  - Soporte para vídeos locales (`.mp4`) o enlaces de YouTube (`embed` estándar con `referrerPolicy`, pausa automática al salir de pantalla mediante `IntersectionObserver` + `postMessage` API y enlace directo de respaldo).
   - Carga diferida de imágenes (`loading="lazy"`) y aparición progresiva de tarjetas con `IntersectionObserver`.
 
 ---

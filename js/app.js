@@ -233,7 +233,11 @@ function crearVideo(url) {
     const bloque = crear("div", "video-bloque");
     const esShort = /\/shorts\//.test(url);
     const iframe = crear("iframe", esShort ? "video video-vertical" : "video");
-    iframe.src = `https://www.youtube.com/embed/${codigo}`;
+    const parametros = new URLSearchParams({ enablejsapi: "1", rel: "0" });
+    if (location.protocol.startsWith("http")) {
+      parametros.set("origin", location.origin);
+    }
+    iframe.src = `https://www.youtube.com/embed/${codigo}?${parametros}`;
     iframe.title = "Vídeo de YouTube";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -324,6 +328,35 @@ ordenadas.forEach((pub) => {
 
   diario.appendChild(crearPublicacion(pub));
 });
+
+// --- Pausar vídeos automáticamente cuando salen de pantalla ---
+function pausarVideo(elemento) {
+  if (elemento.tagName === "VIDEO") {
+    if (!elemento.paused) elemento.pause();
+  } else if (elemento.tagName === "IFRAME" && elemento.contentWindow) {
+    try {
+      elemento.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+        "https://www.youtube.com"
+      );
+    } catch {}
+  }
+}
+
+const videos = document.querySelectorAll(".video");
+if (videos.length > 0) {
+  const vigilanteVideos = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) pausarVideo(entrada.target);
+    });
+  }, { threshold: 0 });
+
+  videos.forEach((v) => vigilanteVideos.observe(v));
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) videos.forEach(pausarVideo);
+  });
+}
 
 // --- Botón flotante "volver arriba" ---
 const cabecera = document.getElementById("diario");
