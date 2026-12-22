@@ -58,6 +58,7 @@ const visorSiguiente = document.getElementById("visor-siguiente");
 let visorFotos = [];
 let visorIndice = 0;
 let visorTitulo = "";
+let visorEnHistorial = false;
 
 function mostrarFotoVisor() {
   visorImagen.src = visorFotos[visorIndice];
@@ -69,20 +70,44 @@ function mostrarFotoVisor() {
   visorSiguiente.hidden = visorIndice === visorFotos.length - 1;
 }
 
+function ocultarVisor() {
+  visor.hidden = true;
+  document.documentElement.classList.remove("bloqueado");
+}
+
 function abrirVisor(fotos, indice, titulo) {
+  const estabaCerrado = visor.hidden;
   visorFotos = fotos;
   visorIndice = indice;
   visorTitulo = titulo;
   mostrarFotoVisor();
   visor.hidden = false;
   document.documentElement.classList.add("bloqueado");
+
+  // Añadimos un paso al historial para que el botón "Atrás" del móvil cierre la foto
+  if (estabaCerrado) {
+    try {
+      history.pushState({ visorAbierto: true }, "");
+      visorEnHistorial = true;
+    } catch {}
+  }
 }
 
 function cerrarVisor() {
   if (visor.hidden) return;
-  visor.hidden = true;
-  document.documentElement.classList.remove("bloqueado");
+  ocultarVisor();
+  if (visorEnHistorial) {
+    visorEnHistorial = false;
+    history.back();
+  }
 }
+
+window.addEventListener("popstate", () => {
+  if (!visor.hidden) {
+    visorEnHistorial = false;
+    ocultarVisor();
+  }
+});
 
 visorCerrar.addEventListener("click", cerrarVisor);
 visor.addEventListener("click", (e) => {

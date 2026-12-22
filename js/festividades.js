@@ -21,7 +21,7 @@
 const FESTIVIDADES = [
   {
     nombre: "Cumpleaños de Rous",
-    desde: "01-01", hasta: "01-01",        // ✏️ pon aquí su cumpleaños
+    desde: "11-11", hasta: "11-11",
     icono: "🎂",
     titulo: "¡Feliz cumpleaños, Rous!",
     subtitulo: "Hoy el diario es todo tuyo. Que este año esté lleno de páginas bonitas.",
@@ -31,7 +31,7 @@ const FESTIVIDADES = [
   },
   {
     nombre: "Cumpleaños de Alejo",
-    desde: "01-02", hasta: "01-02",        // ✏️ pon aquí tu cumpleaños
+    desde: "09-12", hasta: "09-12",
     icono: "🥳",
     titulo: "¡Feliz cumpleaños, Alejo!",
     subtitulo: "Un año más de historias juntos.",
