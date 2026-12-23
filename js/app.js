@@ -226,23 +226,84 @@ function crearFotos(fotos, titulo) {
   return carrusel;
 }
 
-// --- Vídeo: de YouTube o un archivo propio ---
+// --- Pausar vídeos automáticamente cuando salen de pantalla ---
+const videosActivos = new Set();
+
+function pausarVideo(elemento) {
+  if (elemento.tagName === "VIDEO") {
+    if (!elemento.paused) elemento.pause();
+  } else if (elemento.tagName === "IFRAME" && elemento.contentWindow) {
+    try {
+      elemento.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+        "https://www.youtube-nocookie.com"
+      );
+    } catch {}
+  }
+}
+
+const vigilanteVideos = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (!entrada.isIntersecting) pausarVideo(entrada.target);
+  });
+}, { threshold: 0 });
+
+function vigilarVideo(elemento) {
+  videosActivos.add(elemento);
+  vigilanteVideos.observe(elemento);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) videosActivos.forEach(pausarVideo);
+});
+
+// --- Vídeo: de YouTube (fachada click-to-play) o un archivo propio ---
 function crearVideo(url) {
   const codigo = codigoYouTube(url);
   if (codigo) {
     const bloque = crear("div", "video-bloque");
     const esShort = /\/shorts\//.test(url);
-    const iframe = crear("iframe", esShort ? "video video-vertical" : "video");
-    const parametros = new URLSearchParams({ enablejsapi: "1", rel: "0" });
-    if (location.protocol.startsWith("http")) {
-      parametros.set("origin", location.origin);
-    }
-    iframe.src = `https://www.youtube.com/embed/${codigo}?${parametros}`;
-    iframe.title = "Vídeo de YouTube";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-    iframe.loading = "lazy";
+    const claseVideo = esShort ? "video video-vertical" : "video";
+
+    // Fachada: muestra primero la miniatura y solo carga el iframe al pulsar ▶.
+    // Así al bajar al diario no se hace ninguna petición a YouTube y Firefox móvil
+    // no salta a la app de YouTube por su cuenta.
+    const previa = crear("button", `${claseVideo} video-previa`);
+    previa.type = "button";
+    previa.ariaLabel = "Reproducir vídeo de YouTube";
+
+    const miniatura = crear("img");
+    miniatura.src = `https://i.ytimg.com/vi/${codigo}/hqdefault.jpg`;
+    miniatura.alt = "";
+    miniatura.loading = "lazy";
+
+    const play = crear("span", "video-play");
+    play.setAttribute("aria-hidden", "true");
+    play.textContent = "▶";
+
+    previa.append(miniatura, play);
+
+    previa.addEventListener("click", () => {
+      videosActivos.forEach(pausarVideo);
+      const iframe = crear("iframe", claseVideo);
+      const parametros = new URLSearchParams({
+        autoplay: "1",
+        enablejsapi: "1",
+        rel: "0",
+        playsinline: "1",
+      });
+      if (location.protocol.startsWith("http")) {
+        parametros.set("origin", location.origin);
+      }
+      iframe.src = `https://www.youtube-nocookie.com/embed/${codigo}?${parametros}`;
+      iframe.title = "Vídeo de YouTube";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+
+      previa.replaceWith(iframe);
+      vigilarVideo(iframe);
+    });
 
     // Enlace discreto por si YouTube bloquea la reproducción incrustada (p. ej. música con Content ID)
     const enlace = crear("a", "video-enlace");
@@ -251,7 +312,7 @@ function crearVideo(url) {
     enlace.rel = "noopener noreferrer";
     enlace.textContent = "↗ Ver en YouTube";
 
-    bloque.append(iframe, enlace);
+    bloque.append(previa, enlace);
     return bloque;
   }
   const video = crear("video", "video");
@@ -259,6 +320,7 @@ function crearVideo(url) {
   video.controls = true;      // botones de play, volumen...
   video.playsInline = true;   // en iPhone, que no se abra a pantalla completa sola
   video.preload = "metadata"; // solo descarga lo justo hasta que le den a play
+  vigilarVideo(video);
   return video;
 }
 
@@ -328,35 +390,6 @@ ordenadas.forEach((pub) => {
 
   diario.appendChild(crearPublicacion(pub));
 });
-
-// --- Pausar vídeos automáticamente cuando salen de pantalla ---
-function pausarVideo(elemento) {
-  if (elemento.tagName === "VIDEO") {
-    if (!elemento.paused) elemento.pause();
-  } else if (elemento.tagName === "IFRAME" && elemento.contentWindow) {
-    try {
-      elemento.contentWindow.postMessage(
-        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-        "https://www.youtube.com"
-      );
-    } catch {}
-  }
-}
-
-const videos = document.querySelectorAll(".video");
-if (videos.length > 0) {
-  const vigilanteVideos = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada) => {
-      if (!entrada.isIntersecting) pausarVideo(entrada.target);
-    });
-  }, { threshold: 0 });
-
-  videos.forEach((v) => vigilanteVideos.observe(v));
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) videos.forEach(pausarVideo);
-  });
-}
 
 // --- Botón flotante "volver arriba" ---
 const cabecera = document.getElementById("diario");
