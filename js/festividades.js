@@ -74,7 +74,7 @@ const FESTIVIDADES = [
     desde: "12-01", hasta: "01-06",
     icono: "🎄",
     titulo: "Feliz Navidad, Rous",
-    subtitulo: "Te hice este diario para guardar todo lo que vivimos. Baja y descúbrelo.",
+    subtitulo: "Este es mi regalito de navidad para ti, con mucho amor",
     fondo: "linear-gradient(160deg, #0f1b2d, #1d3557 60%, #b3202a)",
     particulas: "nieve",
     sube: false
